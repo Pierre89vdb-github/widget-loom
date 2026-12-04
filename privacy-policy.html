@@ -54,7 +54,7 @@
     <h1>Privacy Policy — Widget Loom</h1>
     <p class="meta">
       Package: <code>com.pierre89vdb.widgetloom</code> · Developer: Pierre Vandenberghe ·
-      Effective date: November 20, 2026
+      Effective date: December 4, 2026
     </p>
 
     <p>
@@ -68,34 +68,65 @@
     <ul>
       <li>
         <strong>Calendar (<code>READ_CALENDAR</code> — optional):</strong>
-        Used solely when you enable the Calendar Schedule widget to read upcoming events
-        from the calendars you select on your device. Calendar events are processed strictly
-        on-device for widget rendering and are never transmitted over the network.
+        Used solely when you enable the Calendar Schedule, Radial Schedule, or Next Route widgets
+        to read upcoming events from the calendars you select on your device. Calendar events are
+        processed strictly on-device for widget rendering and are never uploaded to our servers.
+      </li>
+      <li>
+        <strong>Contacts (<code>READ_CONTACTS</code> — optional):</strong>
+        Read-only, on-device access used solely by the Next Route widget when explicitly enabled
+        to match event titles (such as <code>"Chez Maman"</code>) to saved contact postal addresses
+        without ever uploading contacts.
       </li>
       <li>
         <strong>Location (<code>ACCESS_COARSE_LOCATION</code>, <code>ACCESS_FINE_LOCATION</code> — optional):</strong>
-        Used only if you ask the Golden Hour or Hourly Weather widget to fetch your current
-        location (while in the app or when you manually refresh/configure GPS). Widget Loom
-        does <strong>not</strong> request or use background location. You can instead pick any
-        city or enter coordinates manually. When Weather updates, only your selected
-        latitude and longitude are sent to the configured weather provider to retrieve forecasts.
+        Used only if you enable GPS location for Next Route / Commute (door-to-door travel time,
+        departure alerts, and transport mode selection), Hourly Weather, or Golden Hour. Widget Loom
+        does <strong>not</strong> request or use background location (<code>ACCESS_BACKGROUND_LOCATION</code>).
+        You can instead pick a city or enter coordinates manually. When Weather or Route estimates
+        update, coordinates are sent ephemerally over HTTPS solely to retrieve the forecast or route ETA.
       </li>
       <li>
         <strong>Alarms (<code>SET_ALARM</code> &amp; Clock queries — optional):</strong>
         Used solely to read your next scheduled system alarm time for display inside the
-        Calendar Schedule widget (when enabled) and to open your device's Clock app on tap.
+        Calendar Schedule, Next Alarm, and Clock widgets (when enabled), to create optional
+        departure reminders, and to open your device's Clock app on tap.
+      </li>
+      <li>
+        <strong>Bluetooth (<code>BLUETOOTH</code> / <code>BLUETOOTH_CONNECT</code> — optional):</strong>
+        Used solely by the Battery &amp; Audio widget to passively read paired device names,
+        active audio connection state, and OS-reported battery levels for your headphones or
+        accessories. Widget Loom does <strong>not</strong> request Bluetooth scanning
+        (<code>BLUETOOTH_SCAN</code>) or infer location from Bluetooth; all status data stays
+        strictly on-device.
+      </li>
+      <li>
+        <strong>Notifications (<code>POST_NOTIFICATIONS</code>, <code>POST_PROMOTED_NOTIFICATIONS</code> — optional):</strong>
+        Used solely for local, on-device Live Update countdown/stopwatch progress notifications and
+        closed beta check-in reminders. No remote push servers or third-party messaging SDKs are used.
+      </li>
+      <li>
+        <strong>Foreground Service &amp; Exact Alarms (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>, <code>SCHEDULE_EXACT_ALARM</code> — optional):</strong>
+        Used solely during user-initiated Sport Interval Timer sessions to drive real-time countdown
+        progress, Live Update notifications, and optional phase audio/haptic cues. The service starts
+        only when you tap Play and stops immediately on Pause, Reset, or completion.
+      </li>
+      <li>
+        <strong>Installed App Launcher Queries (on-device only):</strong>
+        Used solely when configuring custom shortcuts in the Search Bar widget to let you pick an
+        installed app and render its simplified monochrome icon locally on your device.
       </li>
       <li>
         <strong>Internet (<code>INTERNET</code>):</strong>
-        Used exclusively by the Hourly Weather widget to fetch forecasts and optional city
-        search results from the selected weather data provider.
+        Used exclusively by the Hourly Weather and Next Route widgets to fetch forecasts, geocoding,
+        and route ETA estimates over HTTPS.
       </li>
     </ul>
 
-    <h2>2. Third-Party Weather Data Providers</h2>
+    <h2>2. Third-Party Weather &amp; Routing Data Providers</h2>
     <p>
-      Depending on your widget configuration, geographic coordinates (or city query text) are sent
-      directly from your device to:
+      Depending on your widget configuration, geographic coordinates (or city/address queries) are sent
+      directly from your device over HTTPS to:
     </p>
     <ul>
       <li>
@@ -108,13 +139,18 @@
         explicitly select OpenWeatherMap and enter your own API key. Your personal API key is
         stored locally on your device and excluded from cloud backups.
       </li>
+      <li>
+        <strong>Public Routing / Geocoding Services (Next Route widget, optional):</strong> Used
+        ephemerally to resolve event addresses and compute travel duration estimates when Next Route
+        is placed on your home screen.
+      </li>
     </ul>
 
     <h2>3. Local Storage &amp; Data Retention</h2>
     <p>
       Widget preferences, selected calendars, custom coordinates, optional OpenWeatherMap API keys,
-      and temporary weather response caches are stored solely on your device in Android DataStore
-      and SharedPreferences, and excluded from Android Auto Backup rules. Uninstalling Widget Loom
+      and temporary caches are stored solely on your device in Android DataStore and
+      SharedPreferences, and excluded from Android Auto Backup rules. Uninstalling Widget Loom
       permanently removes all stored data from your device.
     </p>
 
